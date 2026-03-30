@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI Strategy & Opportunity Landscape for Scale-Up Engineering Teams">
+  <title>AI Playbook — Strategy & Architecture (Sections 1–5)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="sidebar">
+    <div class="sidebar-logo"><h2>AI Engineering Playbook</h2><span>Developer-First Strategy</span></div>
+    <div class="nav-group">
+      <div class="nav-group-label">Organizational Adoption</div>
+      <a class="nav-link" href="index.html">Executive Briefing</a>
+      <a class="nav-link active" href="strategy.html">Strategy & Architecture</a>
+      <a class="nav-link" href="operating-model.html">Platform & Guardrails</a>
+      <a class="nav-link" href="roadmap.html">90-Day Sprint Plan</a>
+      <a class="nav-link" href="implementation.html">ROI & Tooling</a>
+      <div class="nav-group-label">Team Training & Skills</div>
+      <a class="nav-link" href="training.html">Team Enablement</a>
+    </div>
+  </nav>
+
+  <div class="main">
+    <div class="topbar"><button class="menu-toggle">☰</button><span class="topbar-title">Strategy & Architecture</span></div>
+    
+    <div class="content">
+      
+      <!-- Section 1 -->
+      <div class="section" id="summary">
+        <h2>1. Execution Summary</h2>
+        <p>The goal is to shift from "AI as a novelty" to "AI as everyday infrastructure." By deploying secure, developer-friendly AI primitives across the SDLC, we expect a 35%+ increase in raw coding velocity within 6 months, alongside a 50% reduction in MTTR (Mean Time to Resolution) via automated incident root-cause analysis.</p>
+        
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Metric</th><th>Current Status</th><th>6-Month Target</th></tr></thead>
+            <tbody>
+              <tr><td>Engineering Velocity (PR throughput)</td><td>Baseline</td><td>+35%</td></tr>
+              <tr><td>Code Review Turnaround</td><td>24 hours</td><td>< 2 hours (via AI pre-reviews)</td></tr>
+              <tr><td>MTTR on Severity 1 Incidents</td><td>45 mins</td><td>< 20 mins (via AI trace correlation)</td></tr>
+              <tr><td>Test Coverage</td><td>65%</td><td>85% (via automated test gen)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Section 2 -->
+      <div class="section" id="context">
+        <h2>2. Engineering Context</h2>
+        <p>We are a high-velocity, cloud-native engineering team running microservices and modern data stacks. Heavy reliance on GitOps, CI/CD, and trunk-based development. AI adoption here must natively plug into our existing CLI loops, GitHub PRs, and Slack alerting channels.</p>
+        <div class="callout callout-warning">
+          <strong>Key Constraint</strong>
+          <p>We cannot leak customer PII or proprietary IP to public model training layers. All interactions must route through an internal <code>api.internal.ai</code> gateway with strict zero-retention (Zero Data Policy) agreements from providers.</p>
+        </div>
+      </div>
+
+      <!-- Section 3 -->
+      <div class="section" id="landscape">
+        <h2 style="font-size: 2rem; margin-bottom: 24px;">3. The Opportunity Landscape</h2>
+        <p style="font-size: 1.1rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 40px;">We map engineering AI opportunities by domain to ensure targeted, high-ROI investments rather than scattered tool sprawl.</p>
+        
+        <h3 style="margin-top: 32px; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); color: var(--text-primary); font-size: 1.25rem;">Software & Platform Engineering</h3>
+        
+        <div class="card-grid" style="display: grid; grid-template-columns: 1fr; gap: 24px; margin-bottom: 48px;">
+          
+          <div style="border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--card-bg);">
+            <div style="background: var(--bg-secondary); padding: 16px 24px; border-bottom: 1px solid var(--border); border-left: 4px solid var(--accent);">
+              <h4 style="margin: 0; color: var(--text-primary);">IDE Copilots & Inline Generation</h4>
+            </div>
+            <div style="padding: 24px;">
+              <p style="margin-top: 0; font-size: 0.95rem; color: var(--text-secondary);">The lowest-hanging fruit. AI assists with code completion, boilerplate generation, inline refactoring, and complex regex creation.</p>
+              
+              <h5 style="margin: 16px 0 8px 0; font-size: 0.9rem; text-transform: uppercase; color: var(--text-tertiary); letter-spacing: 0.05em;">How to Capitalize</h5>
+              <ul style="padding-left: 20px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0;">
+                <li>Standardize on a single vendor (GitHub/Cursor) to consolidate billing.</li>
+                <li>Write comprehensive <code>.cursorrules</code> files in root directories so GenAI outputs match your exact linting rules automatically.</li>
+                <li>Track "Acceptance Rate" telemetry to see if engineers are actually using the suggestions.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div style="border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--card-bg);">
+            <div style="background: var(--bg-secondary); padding: 16px 24px; border-bottom: 1px solid var(--border); border-left: 4px solid var(--accent);">
+              <h4 style="margin: 0; color: var(--text-primary);">CI/CD & Code Quality Agents</h4>
+            </div>
+            <div style="padding: 24px;">
+              <p style="margin-top: 0; font-size: 0.95rem; color: var(--text-secondary);">Moving AI out of the IDE and into the automated pipeline for PR summarization, security scanning, and style compliance.</p>
+              
+              <h5 style="margin: 16px 0 8px 0; font-size: 0.9rem; text-transform: uppercase; color: var(--text-tertiary); letter-spacing: 0.05em;">How to Capitalize</h5>
+              <ul style="padding-left: 20px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0;">
+                <li>Deploy tools like CodiumAI or Sweep via GitHub App webhooks.</li>
+                <li>Configure the bot to write the "What Changed" summary block on every PR automatically.</li>
+                <li>Use agents to generate unit tests for legacy files missing coverage during the build step.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div style="border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--card-bg);">
+            <div style="background: var(--bg-secondary); padding: 16px 24px; border-bottom: 1px solid var(--border); border-left: 4px solid var(--accent);">
+              <h4 style="margin: 0; color: var(--text-primary);">SRE & Observability Automation</h4>
+            </div>
+            <div style="padding: 24px;">
+              <p style="margin-top: 0; font-size: 0.95rem; color: var(--text-secondary);">Automated Root Cause Analysis (RCA) by piping massive Datadog/Sentry log traces into high-context LLMs.</p>
+              
+              <h5 style="margin: 16px 0 8px 0; font-size: 0.9rem; text-transform: uppercase; color: var(--text-tertiary); letter-spacing: 0.05em;">How to Capitalize</h5>
+              <ul style="padding-left: 20px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0;">
+                <li>Build an internal Slack bot connected to your API gateway.</li>
+                <li>When PagerDuty fires, the bot automatically fetches the last 100 log lines and drops a drafted incident hypothesis in the War Room channel.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 32px; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); color: var(--text-primary); font-size: 1.25rem;">Data Engineering & Analytics</h3>
+        
+        <div class="card-grid" style="display: grid; grid-template-columns: 1fr; gap: 24px;">
+          
+          <div style="border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--card-bg);">
+            <div style="background: var(--bg-secondary); padding: 16px 24px; border-bottom: 1px solid var(--border); border-left: 4px solid #008033;">
+              <h4 style="margin: 0; color: var(--text-primary);">Data Pipelines & Text-to-SQL</h4>
+            </div>
+            <div style="padding: 24px;">
+              <p style="margin-top: 0; font-size: 0.95rem; color: var(--text-secondary);">Empowering product managers and analysts to self-serve answers without waiting on Data Engineering ticket queues.</p>
+              
+              <h5 style="margin: 16px 0 8px 0; font-size: 0.9rem; text-transform: uppercase; color: var(--text-tertiary); letter-spacing: 0.05em;">How to Capitalize</h5>
+              <ul style="padding-left: 20px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0;">
+                <li>Feed your Snowflake/BigQuery database schemas to an internal AI Gateway.</li>
+                <li>Deploy a chat interface where non-technical users can ask "What was revenue by region yesterday?" to generate and run safe read-only SQL.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div style="border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--card-bg);">
+            <div style="background: var(--bg-secondary); padding: 16px 24px; border-bottom: 1px solid var(--border); border-left: 4px solid #008033;">
+              <h4 style="margin: 0; color: var(--text-primary);">Data Quality & Synthetic Gen</h4>
+            </div>
+            <div style="padding: 24px;">
+              <p style="margin-top: 0; font-size: 0.95rem; color: var(--text-secondary);">Using LLMs to generate highly realistic, schema-compliant synthetic test data, bypassing GDPR/PII constraints in staging environments.</p>
+              
+              <h5 style="margin: 16px 0 8px 0; font-size: 0.9rem; text-transform: uppercase; color: var(--text-tertiary); letter-spacing: 0.05em;">How to Capitalize</h5>
+              <ul style="padding-left: 20px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0;">
+                <li>Write python scripts that hit the internal API Gateway to bulk-generate 10,000 JSON user profiles matching exact production edge-cases.</li>
+                <li>Use LLMs to automatically write comprehensive <code>description</code> metadata blocks for newly created dbt models.</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+        
+        <h3 style="margin-top: 32px; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); color: var(--text-primary); font-size: 1.25rem;">Product & Non-Technical Roles</h3>
+        
+        <div class="card-grid" style="display: grid; grid-template-columns: 1fr; gap: 24px;">
+          
+          <div style="border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--card-bg);">
+            <div style="background: var(--bg-secondary); padding: 16px 24px; border-bottom: 1px solid var(--border); border-left: 4px solid #f5a623;">
+              <h4 style="margin: 0; color: var(--text-primary);">Product Management & Delivery</h4>
+            </div>
+            <div style="padding: 24px;">
+              <p style="margin-top: 0; font-size: 0.95rem; color: var(--text-secondary);">PMs can accelerate the PRD (Product Requirements Document) process by generating user stories, edge cases, and acceptance criteria instantly.</p>
+              
+              <h5 style="margin: 16px 0 8px 0; font-size: 0.9rem; text-transform: uppercase; color: var(--text-tertiary); letter-spacing: 0.05em;">How to Capitalize</h5>
+              <ul style="padding-left: 20px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0;">
+                <li>Deploy an internal chat interface (e.g., a branded ChatGPT UI wrapper) hooked privately to your LLM API Gateway.</li>
+                <li>Train PMs to paste raw customer feedback or interview transcripts into the chat and prompt: <em>"Extract the top 3 feature requests and draft Jira ticket titles with BDD (Behavior-Driven Development) acceptance criteria."</em></li>
+              </ul>
+            </div>
+          </div>
+
+          <div style="border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--card-bg);">
+            <div style="background: var(--bg-secondary); padding: 16px 24px; border-bottom: 1px solid var(--border); border-left: 4px solid #f5a623;">
+              <h4 style="margin: 0; color: var(--text-primary);">Marketing & Customer Success</h4>
+            </div>
+            <div style="padding: 24px;">
+              <p style="margin-top: 0; font-size: 0.95rem; color: var(--text-secondary);">Customer-facing teams can automate content localization, draft mass email campaigns, and auto-generate help center articles based on recent technical release notes.</p>
+              
+              <h5 style="margin: 16px 0 8px 0; font-size: 0.9rem; text-transform: uppercase; color: var(--text-tertiary); letter-spacing: 0.05em;">How to Capitalize</h5>
+              <ul style="padding-left: 20px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0;">
+                <li>Deploy Enterprise-tier office solutions (like Microsoft Copilot for M365 or Google Workspace Gemini) directly into their existing daily tools (Docs, Sheets, Mail).</li>
+                <li>Teach CS reps to feed the last 10 support tickets into their Copilot to summarize prevailing trends before attending QBRs (Quarterly Business Reviews).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+
+      <!-- Section 4 -->
+      <div class="section" id="priority">
+        <h2>4. Prioritized Backlog (Top 5 for 90-Days)</h2>
+        <div class="code-block">Priority Matrix: Impact (High/Med/Low) vs Effort (High/Med/Low)
+
+1. [High Impact | Low Effort] 
+   Enable Enterprise IDE Copilot for 100% of engineering team.
+2. [High Impact | Low Effort]
+   Deploy LLM Gateway reverse-proxy (Kong/Envoy) for secure API access.
+3. [Med Impact | Low Effort]
+   Automated PR Summarization bot triggered on GitHub webhooks.
+4. [High Impact | Med Effort]
+   Internal Dev Docs RAG (query internal wikis/slack directly from CLI).
+5. [High Impact | Med Effort]
+   Text-to-SQL Agent for Product Managers to query analytics warehouse.</div>
+      </div>
+
+      <!-- Section 5 -->
+      <div class="section" id="vision">
+        <h2>5. End-State Architecture (Composable AI)</h2>
+        <p>Our long-term vision is an <strong>agentic platform architecture</strong>. Rather than isolated tasks, autonomous developer agents will handle the initial 80% of mundane engineering workloads.</p>
+        
+        <div class="flow">
+          <div class="flow-node">
+            <h4>Tier 1: Foundation (Now)</h4>
+            <p>Copilots for code generation. Humans prompt machines. High supervision.</p>
+          </div>
+          <div class="flow-node">
+            <h4>Tier 2: Orchestration (6 Months)</h4>
+            <p>RAG pipelines. Machines prompt machines with context. Conversational querying of internal state.</p>
+          </div>
+          <div class="flow-node">
+            <h4>Tier 3: Autonomous Agents (12+ Months)</h4>
+            <p>Agentic workflows. An issue is logged in Linear → Agent reads ticket → Finds code → Opens PR with fix and passing tests → Human approves.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-nav">
+        <a href="index.html">← Executive Briefing</a>
+        <a href="operating-model.html">Platform & Guardrails (6–9) →</a>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

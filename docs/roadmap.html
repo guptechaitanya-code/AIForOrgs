@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI Adoption 90-Day Sprint Roadmap, Skills, and KPIs">
+  <title>AI Playbook — 90-Day Sprint Plan (Sections 10–13)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="sidebar">
+    <div class="sidebar-logo"><h2>AI Engineering Playbook</h2><span>Developer-First Strategy</span></div>
+    <div class="nav-group">
+      <div class="nav-group-label">Organizational Adoption</div>
+      <a class="nav-link" href="index.html">Executive Briefing</a>
+      <a class="nav-link" href="strategy.html">Strategy & Architecture</a>
+      <a class="nav-link" href="operating-model.html">Platform & Guardrails</a>
+      <a class="nav-link active" href="roadmap.html">90-Day Sprint Plan</a>
+      <a class="nav-link" href="implementation.html">ROI & Tooling</a>
+      <div class="nav-group-label">Team Training & Skills</div>
+      <a class="nav-link" href="training.html">Team Enablement</a>
+    </div>
+  </nav>
+
+  <div class="main">
+    <div class="topbar"><button class="menu-toggle">☰</button><span class="topbar-title">90-Day Sprint Plan</span></div>
+    
+    <div class="content">
+      
+      <!-- Section 10 -->
+      <div class="section" id="roadmap">
+        <h2 style="font-size: 2rem; margin-bottom: 24px;">10. The 90-Day Execution Sprint</h2>
+        <p style="font-size: 1.1rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 40px;">We explicitly do not run multi-year, slow-moving "digital transformation" timelines. The AI landscape shifts monthly. We execute in hyper-focused 90-day agile sprints designed to deliver immediate, measurable leverage to our engineering floors.</p>
+        
+        <div class="flow" style="display: flex; flex-direction: column; gap: 24px;">
+          <!-- Sprint 1 -->
+          <div class="flow-node" style="padding: 32px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; border-left: 6px solid var(--accent); position: relative;">
+            <div style="position: absolute; top: -12px; left: 24px; background: var(--accent); color: white; padding: 4px 12px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;">Days 1–30</div>
+            <h4 style="margin-top: 8px; font-size: 1.25rem;">Phase 1: Paving the AI Road</h4>
+            <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 16px;"><strong>Objective:</strong> Secure the perimeter and deploy baseline foundational tooling to the entire org.</p>
+            <ul style="padding-left: 20px; color: var(--text-secondary); line-height: 1.6; font-size: 0.9rem; margin-bottom: 0;">
+              <li>Execute Enterprise licensing agreements for full IDE Copilot distribution.</li>
+              <li>Deploy the internal highly-available LLM API Gateway into our VPC.</li>
+              <li>Publish the Zero-Data Retention policy and ban shadow AI usage.</li>
+              <li>Baseline current DORA metrics (Deployment Freq, Lead Time) for future ROI calculation.</li>
+            </ul>
+          </div>
+          <!-- Sprint 2 -->
+          <div class="flow-node" style="padding: 32px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; border-left: 6px solid #f5a623; position: relative;">
+            <div style="position: absolute; top: -12px; left: 24px; background: #f5a623; color: white; padding: 4px 12px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;">Days 31–60</div>
+            <h4 style="margin-top: 8px; font-size: 1.25rem;">Phase 2: CI/CD & Workflow Automation</h4>
+            <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 16px;"><strong>Objective:</strong> Move beyond the IDE by hooking intelligence directly into the CI/CD pipeline and Git workflows.</p>
+            <ul style="padding-left: 20px; color: var(--text-secondary); line-height: 1.6; font-size: 0.9rem; margin-bottom: 0;">
+              <li>Deploy an AI agent webhook to GitHub/GitLab to auto-summarize PRs and catch common linting errors.</li>
+              <li>Enable terminal-based CLI agents for SREs to instantly summarize <code>kubectl logs</code> and crash-loops.</li>
+              <li>Configure DLP (Data Loss Prevention) regex masking on the API Gateway to automatically scrub AWS keys/PII.</li>
+            </ul>
+          </div>
+          <!-- Sprint 3 -->
+          <div class="flow-node" style="padding: 32px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; border-left: 6px solid #008033; position: relative;">
+            <div style="position: absolute; top: -12px; left: 24px; background: #008033; color: white; padding: 4px 12px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;">Days 61–90</div>
+            <h4 style="margin-top: 8px; font-size: 1.25rem;">Phase 3: Deep Customization & internal RAG</h4>
+            <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 16px;"><strong>Objective:</strong> Contextualize the models to our specific legacy codebases and internal documentation.</p>
+            <ul style="padding-left: 20px; color: var(--text-secondary); line-height: 1.6; font-size: 0.9rem; margin-bottom: 0;">
+              <li>Index Confluence runbooks and architectural decision records (ADRs) into a vector database for enterprise search.</li>
+              <li>Host an internal 2-day "AI Engineering Hackathon" forcing developers to build targeted RAG tools against the internal API proxy.</li>
+              <li>Calculate initial post-deployment DORA metrics and token-burn costs to calculate concrete ROI.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 13 -->
+      <div class="section" id="kpis">
+        <h2>13. Real-Time KPIs (DORA + AI)</h2>
+        <p>We measure success through standard DORA metrics, augmented with AI adoption analytics, tracked on a live Grafana dashboard.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Metric Category</th><th>Specific KPI</th><th>Target</th></tr></thead>
+            <tbody>
+              <tr><td><span class="badge badge-blue">Velocity</span></td><td>Lead Time for Changes</td><td>-35% from baseline</td></tr>
+              <tr><td><span class="badge badge-blue">Velocity</span></td><td>Deployment Frequency</td><td>+25% from baseline</td></tr>
+              <tr><td><span class="badge badge-green">Quality</span></td><td>Change Failure Rate</td><td>< 2%</td></tr>
+              <tr><td><span class="badge badge-yellow">Usage</span></td><td>Copilot Acceptance Rate</td><td>> 30% of suggestions</td></tr>
+              <tr><td><span class="badge badge-yellow">Usage</span></td><td>Gateway Token Volume</td><td>Weekly MoM growth</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="page-nav">
+        <a href="operating-model.html">← Platform & Guardrails</a>
+        <a href="implementation.html">ROI & Tooling →</a>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

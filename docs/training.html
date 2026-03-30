@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI Training, Team Enablement, and Prompt Engineering Best Practices">
+  <title>AI Engineering Playbook — Team Training & Enablement</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="sidebar">
+    <div class="sidebar-logo"><h2>AI Engineering Playbook</h2><span>Developer-First Strategy</span></div>
+    <div class="nav-group">
+      <div class="nav-group-label">Organizational Adoption</div>
+      <a class="nav-link" href="index.html">Executive Briefing</a>
+      <a class="nav-link" href="strategy.html">Strategy & Architecture</a>
+      <a class="nav-link" href="operating-model.html">Platform & Guardrails</a>
+      <a class="nav-link" href="roadmap.html">90-Day Sprint Plan</a>
+      <a class="nav-link" href="implementation.html">ROI & Tooling</a>
+      <div class="nav-group-label">Team Training & Skills</div>
+      <a class="nav-link active" href="training.html">Team Enablement</a>
+      <a class="nav-link" href="#flywheel">Adoption Flywheel</a>
+      <a class="nav-link" href="#upskilling">Peer Upskilling</a>
+      <a class="nav-link" href="#best-practices">Best Practices & Anti-Patterns</a>
+    </div>
+  </nav>
+
+  <div class="main">
+    <div class="topbar"><button class="menu-toggle">☰</button><span class="topbar-title">Team Training & Enablement</span></div>
+    
+    <div class="content">
+      
+      <div class="hero" style="border-bottom: 1px solid var(--border); padding-bottom: 48px; margin-bottom: 48px;">
+        <span class="badge badge-blue" style="margin-bottom:18px; font-size: 0.85rem; letter-spacing: 0.05em; text-transform: uppercase;">SKILLS & ENABLEMENT</span>
+        <h1 style="font-size: 3rem; margin-bottom: 24px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1;">Building an AI-Skilled Team</h1>
+        <p style="font-size: 1.25rem; color: var(--text-secondary); line-height: 1.6; max-width: 800px;">Providing tools is only 20% of the battle. The real leverage comes from upskilling every engineer to treat LLMs as a first-class reasoning engine in their daily development loop.</p>
+      </div>
+
+      <!-- Section: Adoption Flywheel Details -->
+      <div class="section" id="flywheel">
+        <h2 style="font-size: 2rem; margin-bottom: 24px;">The Adoption Flywheel: Detailed Plan</h2>
+        <p style="font-size: 1.1rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 40px;">To move from "Mandated Use" to "Natural Mastery," we execute a core three-phase plan designed to create social proof and eliminate technical friction.</p>
+
+        <div class="card-grid" style="display: grid; grid-template-columns: 1fr; gap: 32px; margin-bottom: 56px;">
+          
+          <!-- Phase 1: EXPOSE -->
+          <div style="border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--card-bg);">
+            <div style="background: var(--bg-secondary); padding: 20px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between;">
+              <h3 style="margin: 0; color: var(--accent); font-size: 1.25rem;">Phase 1: EXPOSE (Show the Value)</h3>
+              <span class="badge" style="background: var(--accent-light); color: var(--accent);">Months 1-2</span>
+            </div>
+            <div style="padding: 24px;">
+              <p style="margin-top: 0; color: var(--text-secondary); font-size: 0.95rem;">Goal: Break the "blank page" problem by showing peers exactly how AI solves real internal problems.</p>
+              <ul style="padding-left: 20px; color: var(--text-secondary); line-height: 1.8; font-size: 0.9rem;">
+                <li><strong>Bi-Weekly 'Show & Tell':</strong> 5-minute lightning demos during engineering all-hands. Focus on: <em>"How I used AI to refactor this legacy module in 20 minutes."</em></li>
+                <li><strong>The 'State of AI' Slack Digest:</strong> A weekly post in <code>#eng-general</code> highlighting the top 3 most used prompts from the internal library.</li>
+                <li><strong>Interactive Workshops:</strong> Hands-on "Prompt-Off" sessions where teams compete to solve a complex coding puzzle using only AI assistance.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Phase 2: ENABLE -->
+          <div style="border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--card-bg);">
+            <div style="background: var(--bg-secondary); padding: 20px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between;">
+              <h3 style="margin: 0; color: #008033; font-size: 1.25rem;">Phase 2: ENABLE (Remove the Friction)</h3>
+              <span class="badge" style="background: rgba(0, 128, 51, 0.1); color: #008033;">Months 1-3</span>
+            </div>
+            <div style="padding: 24px;">
+              <p style="margin-top: 0; color: var(--text-secondary); font-size: 0.95rem;">Goal: Make using AI easier than *not* using AI. Ensure tools are secure, fast, and unified.</p>
+              <ul style="padding-left: 20px; color: var(--text-secondary); line-height: 1.8; font-size: 0.9rem;">
+                <li><strong>Zero-Ticket Provisioning:</strong> Integrate Copilot licensing with SSO. If you are in the <code>Engineering</code> AD group, you get a license automatically.</li>
+                <li><strong>Internal 'Paved Road' Repo:</strong> A pre-configured repository template containing <code>.cursorrules</code>, <code>.github/copilot-instructions.md</code>, and linting standards pre-baked for AI agents.</li>
+                <li><strong>Branded Internal Chat:</strong> A secure, SSO-locked web interface for general LLM chat (GPT-4/Claude-3) so employees never need to use personal accounts.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Phase 3: EVANGELIZE -->
+          <div style="border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--card-bg);">
+            <div style="background: var(--bg-secondary); padding: 20px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between;">
+              <h3 style="margin: 0; color: #f5a623; font-size: 1.25rem;">Phase 3: EVANGELIZE (Scale the Culture)</h3>
+              <span class="badge" style="background: rgba(245, 166, 35, 0.1); color: #f5a623;">Indefinite</span>
+            </div>
+            <div style="padding: 24px;">
+              <p style="margin-top: 0; color: var(--text-secondary); font-size: 0.95rem;">Goal: Turn power users into teachers. Reward contributors who improve the collective IQ of the org.</p>
+              <ul style="padding-left: 20px; color: var(--text-secondary); line-height: 1.8; font-size: 0.9rem;">
+                <li><strong>The 'Prompt Bounty':</strong> Recognition (and rewards like swag or training stipends) for engineers who contribute verified, reusable workflows to the internal Prompt Library.</li>
+                <li><strong>AI-First Hackathons:</strong> Quarterly internal "Ship-It" days where every project must leverage at least one agentic workflow or AI primitive.</li>
+                <li><strong>Public Case Studies:</strong> Internal wiki (and external tech blog) posts detailing how a squad moved from 2-week sprints to 1-week cycles via AI leverage.</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section: Peer Upskilling -->
+      <div class="section" id="upskilling">
+        <h2 style="font-size: 2rem; margin-bottom: 24px;">Training & Peer Upskilling</h2>
+        <p style="font-size: 1.1rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 40px;">Formal corporate training programs are too slow to keep pace with AI. Best practices change monthly. To effectively train engineering teams, we rely on rapid, asynchronous enablement.</p>
+        
+        <div class="card-grid" style="display: grid; grid-template-columns: 1fr; gap: 24px; margin-bottom: 48px;">
+          
+          <div style="border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--card-bg);">
+            <div style="background: var(--bg-secondary); padding: 16px 24px; border-bottom: 1px solid var(--border); border-left: 4px solid var(--accent);">
+              <h4 style="margin: 0; color: var(--text-primary);">The Internal Prompt Library</h4>
+            </div>
+            <div style="padding: 24px;">
+              <p style="margin-top: 0; font-size: 0.95rem; color: var(--text-secondary);">Developers learn best by reading working code. Instead of pdf presentations, manage a central internal repository of highly effective, tested prompts.</p>
+              <h5 style="margin: 16px 0 8px 0; font-size: 0.9rem; text-transform: uppercase; color: var(--text-tertiary); letter-spacing: 0.05em;">How to Implement</h5>
+              <ul style="padding-left: 20px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0;">
+                <li><strong>Setup:</strong> Create a public internal repo (e.g., <code>corp/ai-prompts</code>).</li>
+                <li><strong>Structure:</strong> Organize folders by discipline (e.g., <code>/frontend</code>, <code>/data-pipelines</code>).</li>
+                <li><strong>Contribution:</strong> Engineers must open a PR to add a new prompt with a description of the use case.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div style="border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--card-bg);">
+            <div style="background: var(--bg-secondary); padding: 16px 24px; border-bottom: 1px solid var(--border); border-left: 4px solid #f5a623;">
+              <h4 style="margin: 0; color: var(--text-primary);">The AI Champions Network</h4>
+            </div>
+            <div style="padding: 24px;">
+              <p style="margin-top: 0; font-size: 0.95rem; color: var(--text-secondary);">Embedded power-users directly inside the product squads showing their peers the unblocker value of AI.</p>
+              <h5 style="margin: 16px 0 8px 0; font-size: 0.9rem; text-transform: uppercase; color: var(--text-tertiary); letter-spacing: 0.05em;">How to Implement</h5>
+              <ul style="padding-left: 20px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0;">
+                <li><strong>Identify:</strong> Find early adopters in each squad who are already experimenting with Copilots.</li>
+                <li><strong>Empower:</strong> Give them a dedicated Slack channel (<code>#ai-champions</code>) and direct lines to Platform Engineering.</li>
+                <li><strong>Deploy:</strong> Task them with pair-programming with peers for 30 minutes a week specifically utilizing AI.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section: Best Practices & Anti-Patterns -->
+      <div class="section" id="best-practices">
+        <h2 style="font-size: 2rem; margin-bottom: 24px;">Core Training: Best Practices & Anti-Patterns</h2>
+        <p style="font-size: 1.1rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 40px;">Providing licenses is not enough. To get maximum ROI, every engineer needs foundational training on context-driven prompting and the explicit "Do Not Do's" of AI Engineering.</p>
+
+        <h3 style="margin-top: 32px; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); color: var(--text-primary); font-size: 1.25rem;">Prompting Best Practices</h3>
+        
+        <div class="card-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 48px;">
+          <div style="border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--card-bg);">
+            <div style="background: var(--bg-secondary); padding: 16px 24px; border-bottom: 1px solid var(--border); border-left: 4px solid var(--accent);">
+              <h4 style="margin: 0; color: var(--text-primary);">1. The Role-Based Setup</h4>
+            </div>
+            <div style="padding: 24px; font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6;">
+              <strong>Action:</strong> Give the LLM a highly specific role and output constraints.<br><br>
+              <em style="color: #4338ca;">"You are a Senior Python SRE. Review this stack trace. Output your hypothesis in bullet points."</em>
+            </div>
+          </div>
+          
+          <div style="border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--card-bg);">
+            <div style="background: var(--bg-secondary); padding: 16px 24px; border-bottom: 1px solid var(--border); border-left: 4px solid var(--accent);">
+              <h4 style="margin: 0; color: var(--text-primary);">2. Maximum Context Loading</h4>
+            </div>
+            <div style="padding: 24px; font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6;">
+              <strong>Action:</strong> Use <code>@workspace</code> or paste the exact DDL schema, error log, and framework version. The LLM is a reasoning engine, not a search engine.
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 32px; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); color: var(--text-primary); font-size: 1.25rem;">The Anti-Patterns (What to Avoid)</h3>
+        <ul style="padding-left: 20px; color: var(--text-secondary); margin-bottom: 24px; line-height: 1.8;">
+          <li style="margin-bottom: 12px;"><span class="badge" style="background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; padding: 2px 8px; margin-right: 8px;">Shadow AI</span> Using personal ChatGPT accounts to paste proprietary code. Use internal gateways only.</li>
+          <li style="margin-bottom: 12px;"><span class="badge" style="background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; padding: 2px 8px; margin-right: 8px;">Blind Trust</span> Auto-merging AI-generated Pull Requests without line-by-line human review.</li>
+        </ul>
+      </div>
+
+      <!-- Section: Engineering Playbooks -->
+      <div class="section" id="playbooks">
+        <h2 style="font-size: 2rem; margin-bottom: 24px;">Engineering Playbooks</h2>
+        <p style="font-size: 1.1rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 32px;">Actionable workflows for leveraging AI in day-to-day engineering tasks.</p>
+        
+        <h3 style="margin-top: 32px; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); color: var(--text-primary); font-size: 1.25rem;">Software Engineering</h3>
+        <div class="card-grid" style="display: grid; grid-template-columns: 1fr; gap: 24px; margin-bottom: 32px;">
+          <div style="border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--card-bg);">
+            <div style="background: var(--bg-secondary); padding: 16px 24px; border-bottom: 1px solid var(--border); border-left: 4px solid var(--accent);">
+              <h4 style="margin: 0; color: var(--text-primary);">Test-Driven Generation (TDG)</h4>
+            </div>
+            <div style="padding: 24px;">
+              <p style="margin-top: 0; font-size: 0.95rem; color: var(--text-secondary);">Write tests first, then prompt: <em>"Implement this function so that the tests pass."</em></p>
+            </div>
+          </div>
+          <div style="border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--card-bg);">
+            <div style="background: var(--bg-secondary); padding: 16px 24px; border-bottom: 1px solid var(--border); border-left: 4px solid var(--accent);">
+              <h4 style="margin: 0; color: var(--text-primary);">Automated Incident Triage</h4>
+            </div>
+            <div style="padding: 24px;">
+              <p style="margin-top: 0; font-size: 0.95rem; color: var(--text-secondary);">Pipe logs to CLI agents: <code>kubectl logs | ai "Summarize crash reason."</code></p>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 32px; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); color: var(--text-primary); font-size: 1.25rem;">Product & Design</h3>
+        <div class="card-grid" style="display: grid; grid-template-columns: 1fr; gap: 24px;">
+          <div style="border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--card-bg);">
+            <div style="background: var(--bg-secondary); padding: 16px 24px; border-bottom: 1px solid var(--border); border-left: 4px solid #f5a623;">
+              <h4 style="margin: 0; color: var(--text-primary);">Automated PRD Generation</h4>
+            </div>
+            <div style="padding: 24px;">
+              <p style="margin-top: 0; font-size: 0.95rem; color: var(--text-secondary);">Translate customer discovery transcripts into structured specifications and acceptance criteria.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-nav">
+        <a href="implementation.html">← ROI & Tooling</a>
+        <a href="index.html">Back to Briefing →</a>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

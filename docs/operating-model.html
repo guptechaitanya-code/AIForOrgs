@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI Operating Model, Platform Tooling, and Governance for Scale-Ups">
+  <title>AI Playbook — Platform & Guardrails (Sections 6–9)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="sidebar">
+    <div class="sidebar-logo"><h2>AI Engineering Playbook</h2><span>Developer-First Strategy</span></div>
+    <div class="nav-group">
+      <div class="nav-group-label">Organizational Adoption</div>
+      <a class="nav-link" href="index.html">Executive Briefing</a>
+      <a class="nav-link" href="strategy.html">Strategy & Architecture</a>
+      <a class="nav-link active" href="operating-model.html">Platform & Guardrails</a>
+      <a class="nav-link" href="roadmap.html">90-Day Sprint Plan</a>
+      <a class="nav-link" href="implementation.html">ROI & Tooling</a>
+      <div class="nav-group-label">Team Training & Skills</div>
+      <a class="nav-link" href="training.html">Team Enablement</a>
+    </div>
+  </nav>
+
+  <div class="main">
+    <div class="topbar"><button class="menu-toggle">☰</button><span class="topbar-title">Platform & Guardrails</span></div>
+    
+    <div class="content">
+      
+      <!-- Section 6 -->
+      <div class="section" id="model">
+        <h2>6. Operating Model: Platform Engineering Led</h2>
+        <p>No heavy Centers of Excellence. Instead, we treat AI as an internal infrastructure product. A dedicated <strong>AI Platform Squad</strong> builds the "Paved Road" tools (LLM Gateway, RAG infra, Copilot licenses) and treats the rest of engineering as their customer.</p>
+        
+        <div style="background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 8px; padding: 24px; margin-bottom: 32px;">
+          <!-- Platform Layer -->
+          <div style="background: var(--accent-light); border: 1px solid var(--accent); border-radius: 6px; padding: 20px; text-align: center; margin-bottom: 24px;">
+            <h4 style="color: var(--accent); margin: 0 0 12px 0; font-size: 1.1rem;">AI Platform Squad</h4>
+            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+              <span class="badge" style="background: var(--card-bg); border-color: var(--accent);">LLM API Gateway</span>
+              <span class="badge" style="background: var(--card-bg); border-color: var(--accent);">Copilot Licensing</span>
+              <span class="badge" style="background: var(--card-bg); border-color: var(--accent);">DLP & Security</span>
+              <span class="badge" style="background: var(--card-bg); border-color: var(--accent);">Cost Observability</span>
+            </div>
+            <div style="margin-top: 16px; font-size: 0.85rem; color: var(--accent); font-weight: 500;">
+              Provides the internal "Paved Road" infrastructure
+            </div>
+          </div>
+          
+          <!-- Connection -->
+          <div style="text-align: center; margin-bottom: 24px; display: flex; flex-direction: column; align-items: center; gap: 4px;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-tertiary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <polyline points="19 12 12 19 5 12"></polyline>
+            </svg>
+            <span style="font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-tertiary);">Self-Serve Consumers</span>
+          </div>
+          
+          <!-- Consumer Layer -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 16px;">
+            <div class="stat-card" style="padding: 16px; text-align: center;">
+              <h5 style="margin: 0; font-size: 0.95rem; color: var(--text-primary);">Data Eng</h5>
+            </div>
+            <div class="stat-card" style="padding: 16px; text-align: center;">
+              <h5 style="margin: 0; font-size: 0.95rem; color: var(--text-primary);">Backend API</h5>
+            </div>
+            <div class="stat-card" style="padding: 16px; text-align: center;">
+              <h5 style="margin: 0; font-size: 0.95rem; color: var(--text-primary);">Frontend Web</h5>
+            </div>
+            <div class="stat-card" style="padding: 16px; text-align: center;">
+              <h5 style="margin: 0; font-size: 0.95rem; color: var(--text-primary);">Platform / SRE</h5>
+            </div>
+          </div>
+        </div>
+        <p>Individual teams build their own use cases on top of the provided paved road components. Champions within these teams act as feedback conduits to the Platform Squad.</p>
+      </div>
+
+      <!-- Section 7 -->
+      <div class="section" id="maturity">
+        <h2>7. Capability Maturity Path</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Level</th><th>Developer Experience</th><th>Infra & Security</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><span class="badge badge-yellow">Level 1: Scattered</span></td>
+                <td>Individuals copy-pasting to ChatGPT</td>
+                <td>No centralized billing, shadow AI usage</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-blue">Level 2: Standardized</span></td>
+                <td>Everyone has an Enterprise IDE Copilot</td>
+                <td>LLM Gateway deployed, SSO enforced</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-green">Level 3: Integrated</span></td>
+                <td>AI tightly woven into CI/CD and CLI</td>
+                <td>DLP scanning on all prompts, team budgets</td>
+              </tr>
+              <tr>
+                <td><span class="badge badge-blue">Level 4: Composable</span></td>
+                <td>Agents resolving generic bugs automatically</td>
+                <td>Zero-retention via private VPC endpoints</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top: 48px;">How to Advance Maturity</h3>
+
+        <h4 style="margin-top: 32px; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); color: var(--text-primary); font-size: 1.1rem;">L1 ➡️ L2 Standardized</h4>
+        <div class="card-grid" style="display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 40px;">
+          <div class="card" style="padding: 24px; background: var(--card-bg); border-radius: 8px; border: 1px solid var(--border); border-left: 4px solid var(--accent);">
+            <h4 style="margin-bottom: 8px;">1. The Goal</h4>
+            <p style="margin: 0; font-size: 0.95rem; color: var(--text-secondary);">Secure the perimeter, stop shadow AI, and establish a baseline for safe, everyday use.</p>
+          </div>
+          <div class="card" style="padding: 24px; background: var(--card-bg); border-radius: 8px; border: 1px solid var(--border);">
+            <h4 style="margin-bottom: 16px;">2. Steps to Achieve</h4>
+            <ul style="padding-left: 20px; color: var(--text-secondary); line-height: 1.6; font-size: 0.95rem;">
+              <li><strong>Enforce the "Paved Road":</strong> Publish an Acceptable Use Policy that clearly bans pasting proprietary code into free web-based LLMs.</li>
+              <li><strong>Deploy an Internal Chat UI:</strong> Give employees a safe internal alternative to ChatGPT that uses your enterprise API keys.</li>
+              <li><strong>Deploy Enterprise Copilots:</strong> Standardize on an enterprise-licensed IDE extension for all engineers.</li>
+              <li><strong>Stand up an API Gateway:</strong> Route all internal AI traffic through a single ingress point for observability.</li>
+            </ul>
+          </div>
+          <div class="card" style="padding: 24px; background: var(--bg-secondary); border-radius: 8px; border: 1px solid var(--border);">
+            <h4 style="margin-bottom: 12px; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-tertiary);">Tooling Options</h4>
+            <p style="margin: 0; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.8;">
+              <strong>IDE Copilots:</strong> GitHub Copilot Enterprise, Cursor Enterprise, Amazon Q<br>
+              <strong>Internal Chat UIs:</strong> LibreChat, LobeChat, or Dify<br>
+              <strong>API Gateways:</strong> LiteLLM, Kong AI Gateway, Cloudflare AI Gateway
+            </p>
+          </div>
+        </div>
+
+        <h4 style="margin-top: 32px; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); color: var(--text-primary); font-size: 1.1rem;">L2 ➡️ L3 Integrated</h4>
+        <div class="card-grid" style="display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 40px;">
+          <div class="card" style="padding: 24px; background: var(--card-bg); border-radius: 8px; border: 1px solid var(--border); border-left: 4px solid #008033;">
+            <h4 style="margin-bottom: 8px;">1. The Goal</h4>
+            <p style="margin: 0; font-size: 0.95rem; color: var(--text-secondary);">Move AI from "individual developer assistance" to "team-wide workflow automation."</p>
+          </div>
+          <div class="card" style="padding: 24px; background: var(--card-bg); border-radius: 8px; border: 1px solid var(--border);">
+            <h4 style="margin-bottom: 16px;">2. Steps to Achieve</h4>
+            <ul style="padding-left: 20px; color: var(--text-secondary); line-height: 1.6; font-size: 0.95rem;">
+              <li><strong>DLP Verification:</strong> Add Data Loss Prevention (DLP) middleware to your API Gateway to automatically scrub secrets or PII.</li>
+              <li><strong>Automate CI/CD:</strong> Implement AI-driven PR summarization, automated code reviews, and test case generation directly in pull requests.</li>
+              <li><strong>Introduce Basic RAG:</strong> Vectorize technical documentation so engineers can query internal knowledge securely.</li>
+              <li><strong>FinOps & Budgets:</strong> Use the Gateway to set hard token budgets per team to prevent cost spikes.</li>
+            </ul>
+          </div>
+          <div class="card" style="padding: 24px; background: var(--bg-secondary); border-radius: 8px; border: 1px solid var(--border);">
+            <h4 style="margin-bottom: 12px; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-tertiary);">Tooling Options</h4>
+            <p style="margin: 0; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.8;">
+              <strong>CI/CD Agents:</strong> CodiumAI PR Agent, Sweep.dev, or custom GitHub Actions<br>
+              <strong>Knowledge/RAG:</strong> Glean, Dify, Custom LangChain + Pinecone<br>
+              <strong>DLP & Routing:</strong> Cloud provider filters (Azure), Custom Envoy Proxy
+            </p>
+          </div>
+        </div>
+
+        <h4 style="margin-top: 32px; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); color: var(--text-primary); font-size: 1.1rem;">L3 ➡️ L4 Composable</h4>
+        <div class="card-grid" style="display: grid; grid-template-columns: 1fr; gap: 16px;">
+          <div class="card" style="padding: 24px; background: var(--card-bg); border-radius: 8px; border: 1px solid var(--border); border-left: 4px solid #8250df;">
+            <h4 style="margin-bottom: 8px;">1. The Goal</h4>
+            <p style="margin: 0; font-size: 0.95rem; color: var(--text-secondary);">Shift from "AI assisting humans" to "Humans supervising AI agents."</p>
+          </div>
+          <div class="card" style="padding: 24px; background: var(--card-bg); border-radius: 8px; border: 1px solid var(--border);">
+            <h4 style="margin-bottom: 16px;">2. Steps to Achieve</h4>
+            <ul style="padding-left: 20px; color: var(--text-secondary); line-height: 1.6; font-size: 0.95rem;">
+              <li><strong>Agentic Issue Resolution:</strong> Connect AI agents to Jira/Linear. The agent reads the code, writes a fix, and opens a draft PR.</li>
+              <li><strong>Private VPC Hosting:</strong> Stop sending core IP over the internet. Host specialized, open-weights models inside your own secure boundary.</li>
+              <li><strong>LLMOps & Prompt Evals:</strong> Treat prompts like production code. Use automated evaluation frameworks in your CI pipeline to ensure AI features don't regress.</li>
+            </ul>
+          </div>
+          <div class="card" style="padding: 24px; background: var(--bg-secondary); border-radius: 8px; border: 1px solid var(--border);">
+            <h4 style="margin-bottom: 12px; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-tertiary);">Tooling Options</h4>
+            <p style="margin: 0; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.8;">
+              <strong>Dev Agents:</strong> LangGraph, AutoGen, Devin, Modal<br>
+              <strong>Self-Hosted Models:</strong> vLLM serving Llama-3 / Mixtral internally<br>
+              <strong>Evaluations:</strong> Braintrust, LangSmith, TruEra
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 8 -->
+      <div class="section" id="platform">
+        <h2>8. Platform Tooling Architecture</h2>
+        <p>A unified AI platform ensures compliance and observability without slowing developers down. Here is the operational reference architecture and how to deploy it.</p>
+        
+        <div class="card-grid" style="display: grid; grid-template-columns: 1fr; gap: 24px; margin-top: 32px;">
+          
+          <!-- Component 1 -->
+          <div style="border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--card-bg);">
+            <div style="background: var(--bg-secondary); padding: 16px 24px; border-bottom: 1px solid var(--border);">
+              <h4 style="margin: 0; color: var(--accent); display: flex; align-items: center; gap: 8px;">
+                <span style="background: var(--accent); color: white; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 0.8rem;">1</span> 
+                Universal IDE Copilot
+              </h4>
+            </div>
+            <div style="padding: 24px;">
+              <p style="margin-top: 0; font-size: 0.95rem; color: var(--text-secondary);">Provides developers with deep repository context for accurate auto-complete, inline chat, and codebase-wide refactoring directly where they write code.</p>
+              
+              <h5 style="margin: 16px 0 8px 0; font-size: 0.9rem; text-transform: uppercase; color: var(--text-tertiary); letter-spacing: 0.05em;">How to Implement</h5>
+              <ul style="padding-left: 20px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0;">
+                <li><strong>Procurement:</strong> Purchase Enterprise licenses to ensure code snippets are not legally permissible for model training.</li>
+                <li><strong>Access Control:</strong> Integrate with internal SSO (Okta/Entra) for automated provisioning/de-provisioning based on AD groups.</li>
+                <li><strong>Standardization:</strong> Commit a <code>.cursorrules</code> or <code>.github/copilot-instructions.md</code> file in all repositories to force the AI to respect your internal specific coding styles.</li>
+              </ul>
+
+              <h5 style="margin: 16px 0 8px 0; font-size: 0.9rem; text-transform: uppercase; color: var(--text-tertiary); letter-spacing: 0.05em;">Recommended Tools</h5>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <span class="badge" style="background: var(--bg-secondary); color: var(--text-primary); border-color: var(--border);">GitHub Copilot Enterprise</span>
+                <span class="badge" style="background: var(--bg-secondary); color: var(--text-primary); border-color: var(--border);">Cursor Enterprise</span>
+                <span class="badge" style="background: var(--bg-secondary); color: var(--text-primary); border-color: var(--border);">Amazon Q Developer</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Component 2 -->
+          <div style="border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--card-bg);">
+            <div style="background: var(--bg-secondary); padding: 16px 24px; border-bottom: 1px solid var(--border);">
+              <h4 style="margin: 0; color: var(--accent); display: flex; align-items: center; gap: 8px;">
+                <span style="background: var(--accent); color: white; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 0.8rem;">2</span> 
+                AI API Gateway (Reverse Proxy)
+              </h4>
+            </div>
+            <div style="padding: 24px;">
+              <p style="margin-top: 0; font-size: 0.95rem; color: var(--text-secondary);">A single internal endpoint (e.g., <code>https://ai.internal.corp/v1</code>). Internal tools, scripts, and autonomous CI agents talk to this instead of public APIs. Handles routing, load balancing, and cost tracking.</p>
+              
+              <h5 style="margin: 16px 0 8px 0; font-size: 0.9rem; text-transform: uppercase; color: var(--text-tertiary); letter-spacing: 0.05em;">How to Implement</h5>
+              <ul style="padding-left: 20px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0;">
+                <li><strong>Deployment:</strong> Deploy the proxy container into your internal VPC. Issue API keys per-team (not per-user) for granular quota tracking in FinOps.</li>
+                <li><strong>Routing:</strong> Setup fallback routing (e.g., if Anthropic limits out, automatically fail over to Azure OpenAI without breaking developer scripts).</li>
+                <li><strong>Caching:</strong> Attach a Redis cache. Cache identical requests (like automated PR summarizations of the same code) to avoid paying API costs twice.</li>
+              </ul>
+
+              <h5 style="margin: 16px 0 8px 0; font-size: 0.9rem; text-transform: uppercase; color: var(--text-tertiary); letter-spacing: 0.05em;">Recommended Tools</h5>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <span class="badge" style="background: var(--bg-secondary); color: var(--text-primary); border-color: var(--border);">LiteLLM</span>
+                <span class="badge" style="background: var(--bg-secondary); color: var(--text-primary); border-color: var(--border);">Kong AI Gateway</span>
+                <span class="badge" style="background: var(--bg-secondary); color: var(--text-primary); border-color: var(--border);">Cloudflare AI</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Component 3 -->
+          <div style="border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--card-bg);">
+            <div style="background: var(--bg-secondary); padding: 16px 24px; border-bottom: 1px solid var(--border);">
+              <h4 style="margin: 0; color: var(--accent); display: flex; align-items: center; gap: 8px;">
+                <span style="background: var(--accent); color: white; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 0.8rem;">3</span> 
+                CI/CD Observability & Evals
+              </h4>
+            </div>
+            <div style="padding: 24px;">
+              <p style="margin-top: 0; font-size: 0.95rem; color: var(--text-secondary);">Because LLM behavior is non-deterministic, shipping products that *use* AI requires "Prompt Evals". This brings test-driven development to prompts.</p>
+              
+              <h5 style="margin: 16px 0 8px 0; font-size: 0.9rem; text-transform: uppercase; color: var(--text-tertiary); letter-spacing: 0.05em;">How to Implement</h5>
+              <ul style="padding-left: 20px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0;">
+                <li><strong>Baselines:</strong> Create "golden datasets" of 100 benchmark inputs (e.g., sample user questions) and expected correct behavior.</li>
+                <li><strong>Automated Judging:</strong> In CI/CD, whenever an engineer changes a system prompt, run it against the dataset and use an "LLM-as-a-judge" (usually GPT-4) to score accuracy.</li>
+                <li><strong>Guardrails:</strong> Block the Pull Request from merging if the evaluation score drops below 8/10.</li>
+              </ul>
+
+              <h5 style="margin: 16px 0 8px 0; font-size: 0.9rem; text-transform: uppercase; color: var(--text-tertiary); letter-spacing: 0.05em;">Recommended Tools</h5>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <span class="badge" style="background: var(--bg-secondary); color: var(--text-primary); border-color: var(--border);">Braintrust</span>
+                <span class="badge" style="background: var(--bg-secondary); color: var(--text-primary); border-color: var(--border);">LangSmith</span>
+                <span class="badge" style="background: var(--bg-secondary); color: var(--text-primary); border-color: var(--border);">TruEra</span>
+                <span class="badge" style="background: var(--bg-secondary); color: var(--text-primary); border-color: var(--border);">Promptfoo (CLI)</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 9 -->
+      <div class="section" id="guardrails">
+        <h2>9. Guardrails & Zero-Data Retention</h2>
+        <p>Security must be enforced via infrastructure code instead of PDF checklists. We rely on three fundamental, automated mechanisms to ensure IP safety and reliability.</p>
+        
+        <div class="card-grid" style="display: grid; grid-template-columns: 1fr; gap: 24px; margin-top: 32px;">
+          
+          <!-- Component 1 -->
+          <div style="border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--card-bg);">
+            <div style="background: var(--bg-secondary); padding: 16px 24px; border-bottom: 1px solid var(--border); border-left: 4px solid var(--accent);">
+              <h4 style="margin: 0; color: var(--text-primary);">1. Zero Data Retention (ZDR) Enclaves</h4>
+            </div>
+            <div style="padding: 24px;">
+              <p style="margin-top: 0; font-size: 0.95rem; color: var(--text-secondary);">Guarantees that no proprietary code, employee data, or customer PII sent in prompts will ever be used to train public foundational models.</p>
+              
+              <h5 style="margin: 16px 0 8px 0; font-size: 0.9rem; text-transform: uppercase; color: var(--text-tertiary); letter-spacing: 0.05em;">How to Implement</h5>
+              <ul style="padding-left: 20px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0;">
+                <li><strong>Procurement:</strong> Solely use Enterprise tiers for API access (e.g., Azure OpenAI instead of public OpenAI API, or Anthropic Commercial API).</li>
+                <li><strong>VPC Constraints:</strong> Force all inference traffic through internal AWS PrivateLink or Azure VNet endpoints, bypassing the public internet entirely.</li>
+                <li><strong>Validation:</strong> Audit the vendor's enterprise SLA specifically for the "Zero Day Retention" clause that prevents caching of prompts on their servers.</li>
+              </ul>
+
+              <h5 style="margin: 16px 0 8px 0; font-size: 0.9rem; text-transform: uppercase; color: var(--text-tertiary); letter-spacing: 0.05em;">Recommended Platforms</h5>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <span class="badge" style="background: var(--bg-secondary); color: var(--text-primary); border-color: var(--border);">Azure OpenAI (VNet)</span>
+                <span class="badge" style="background: var(--bg-secondary); color: var(--text-primary); border-color: var(--border);">AWS Bedrock</span>
+                <span class="badge" style="background: var(--bg-secondary); color: var(--text-primary); border-color: var(--border);">GCP Vertex AI</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Component 2 -->
+          <div style="border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--card-bg);">
+            <div style="background: var(--bg-secondary); padding: 16px 24px; border-bottom: 1px solid var(--border); border-left: 4px solid #f5a623;">
+              <h4 style="margin: 0; color: var(--text-primary);">2. Automatic DLP Proxying</h4>
+            </div>
+            <div style="padding: 24px;">
+              <p style="margin-top: 0; font-size: 0.95rem; color: var(--text-secondary);">Prevents high-entropy developer secrets (AWS keys, DB passwords) and obvious PII (SSNs, emails) from ever leaving the corporate boundary inside a prompt.</p>
+              
+              <h5 style="margin: 16px 0 8px 0; font-size: 0.9rem; text-transform: uppercase; color: var(--text-tertiary); letter-spacing: 0.05em;">How to Implement</h5>
+              <ul style="padding-left: 20px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0;">
+                <li><strong>Middleware:</strong> Configure a DLP middleware plugin directly into your AI API Gateway.</li>
+                <li><strong>Masking:</strong> Set regex patterns to detect standard secrets (using formats like <code>AKIA...</code>) and replace them with masking tokens (e.g., <code>[AWS_KEY_REDACTED]</code>) before the request goes out.</li>
+                <li><strong>Rehydration:</strong> (Optional) The proxy can store the map in Redis, allow the LLM to process the redacted text, and rehydrate the secret back into the output payload on return.</li>
+              </ul>
+
+              <h5 style="margin: 16px 0 8px 0; font-size: 0.9rem; text-transform: uppercase; color: var(--text-tertiary); letter-spacing: 0.05em;">Recommended Tools</h5>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <span class="badge" style="background: var(--bg-secondary); color: var(--text-primary); border-color: var(--border);">Nightfall DLP</span>
+                <span class="badge" style="background: var(--bg-secondary); color: var(--text-primary); border-color: var(--border);">Presidio (Microsoft/OSS)</span>
+                <span class="badge" style="background: var(--bg-secondary); color: var(--text-primary); border-color: var(--border);">Cloudflare AI Gateway (AIOps)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Component 3 -->
+          <div style="border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--card-bg);">
+            <div style="background: var(--bg-secondary); padding: 16px 24px; border-bottom: 1px solid var(--border); border-left: 4px solid #d60000;">
+              <h4 style="margin: 0; color: var(--text-primary);">3. Mandatory Human Review</h4>
+            </div>
+            <div style="padding: 24px;">
+              <p style="margin-top: 0; font-size: 0.95rem; color: var(--text-secondary);">Ensures that AI-generated code meets the exact same security, linting, and behavior standards as human-authored code.</p>
+              
+              <h5 style="margin: 16px 0 8px 0; font-size: 0.9rem; text-transform: uppercase; color: var(--text-tertiary); letter-spacing: 0.05em;">How to Implement</h5>
+              <ul style="padding-left: 20px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0;">
+                <li><strong>Ownership:</strong> Enforce the policy: "AI drafts, Developers own." If Copilot generates a bug, the human developer is solely responsible for it.</li>
+                <li><strong>Branch Policies:</strong> Maintain strict Git branch protection rules (e.g., MINIMUM 1 human approval requirement on GitHub/GitLab PRs). Never allow AI tools to merge to <code>main</code> autonomously.</li>
+                <li><strong>Automated Scanning:</strong> Run SAST (Static Application Security Testing) on all PRs to catch vulnerabilities introduced by outdated AI training data.</li>
+              </ul>
+
+              <h5 style="margin: 16px 0 8px 0; font-size: 0.9rem; text-transform: uppercase; color: var(--text-tertiary); letter-spacing: 0.05em;">Recommended Workflows</h5>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <span class="badge" style="background: var(--bg-secondary); color: var(--text-primary); border-color: var(--border);">GitHub Branch Protection</span>
+                <span class="badge" style="background: var(--bg-secondary); color: var(--text-primary); border-color: var(--border);">Snyk (SAST via CI)</span>
+                <span class="badge" style="background: var(--bg-secondary); color: var(--text-primary); border-color: var(--border);">SonarQube (Quality Gates)</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="page-nav">
+        <a href="strategy.html">← Strategy & Architecture</a>
+        <a href="roadmap.html">90-Day Sprint Plan (10–13) →</a>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
